@@ -1,13 +1,13 @@
 name: Krypto-Radar
 
-# Täglich nach dem Tagesschluss: Kurse aller Binance-Coins laden, Strategie und Muster auswerten,
-# Benachrichtigungen über ntfy senden und die App mit den neuen Daten veröffentlichen.
+# Kurse aller Binance-Coins laden, Strategie und Muster auswerten, Benachrichtigungen über ntfy senden
+# und die App mit den neuen Daten veröffentlichen.
+# Abgeschaltet am 30.11.2026: kein täglicher Lauf mehr, nur noch von Hand (Actions → Krypto-Radar → Run workflow).
+# Wieder einschalten: die beiden Auslöser unten zurücknehmen.
+#   schedule: - cron: "5 7 * * *"
+#   push: branches: [main]
 on:
-  schedule:
-    - cron: "5 7 * * *"   # 07:05 UTC = 9:05 Uhr Sommerzeit, 8:05 Uhr Winterzeit
-  workflow_dispatch:      # von Hand starten: Actions → Krypto-Radar → Run workflow
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: write   # Verlauf der Meldungen speichern
